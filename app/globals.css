@@ -1,26 +1,92 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  --bg: #0d0d0e;
+  --surface: #151517;
+  --surface-raised: #1c1c1f;
+  --border: #2a2a2e;
+  --border-strong: #3d3d43;
+
+  --text: #ededee;
+  --muted: #a0a0a8;
+  --faint: #7f7f88;
+
+  --accent: #6ba6cf;
+  --accent-hover: #83b7db;
+  --accent-ink: #08131b;
+  --accent-soft: rgb(107 166 207 / 0.16);
+
+  --radius: 8px;
+  --control-height: 2.75rem;
+  --form-width: 24rem;
+
+  /* Shared by every certificate template and never tied to the app theme. */
+  --cert-paper: #ffffff;
+  --cert-ink: #111111;
+  --cert-ink-soft: #444444;
+  --cert-rule: #7d7d7d;
+  --cert-frame: #1c1c1c;
+  --cert-primary: #2f485c;
+  --cert-secondary: #41708f;
+
+  /* Sized for a 1056 x 816 page: US Letter landscape at 96 dpi. */
+  --cert-size-headline: 113px;
+  --cert-size-subhead: 50px;
+  --cert-size-intro: 21px;
+  --cert-size-name: 18.5px;
+  --cert-size-body: 25px;
+  --cert-size-signature: 18px;
+  --cert-size-caption: 20px;
+  --cert-tracking-intro: 0.205em;
+  --cert-tracking-name: 0.16em;
+  --cert-tracking-signature: 0.2em;
+  --cert-tracking-caption: 0.05em;
 }
 
+@theme {
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.125rem;
+  --shadow-certificate: 0 24px 60px rgb(0 0 0 / 0.5);
+}
+
+/* Inline, so overriding a --cert-* variable on any parent restyles the utilities. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  --color-cert-paper: var(--cert-paper);
+  --color-cert-ink: var(--cert-ink);
+  --color-cert-ink-soft: var(--cert-ink-soft);
+  --color-cert-rule: var(--cert-rule);
+  --color-cert-frame: var(--cert-frame);
+  --color-cert-primary: var(--cert-primary);
+  --color-cert-secondary: var(--cert-secondary);
+  --font-cert-display: var(--cert-font-display);
+  --font-cert-label: var(--cert-font-label);
+  --font-cert-body: var(--cert-font-body);
+  --text-cert-headline: var(--cert-size-headline);
+  --text-cert-subhead: var(--cert-size-subhead);
+  --text-cert-intro: var(--cert-size-intro);
+  --text-cert-name: var(--cert-size-name);
+  --text-cert-body: var(--cert-size-body);
+  --text-cert-signature: var(--cert-size-signature);
+  --text-cert-caption: var(--cert-size-caption);
+  --tracking-cert-intro: var(--cert-tracking-intro);
+  --tracking-cert-name: var(--cert-tracking-name);
+  --tracking-cert-signature: var(--cert-tracking-signature);
+  --tracking-cert-caption: var(--cert-tracking-caption);
 }
