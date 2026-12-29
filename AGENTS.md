@@ -47,9 +47,11 @@ and installed dependencies before adding machinery.
 - Build: `npm run build` (also type-checks)
 - Production server: `npm run start` (requires a build first)
 - Lint: `npm run lint`
+- Test: `npm run test` (Vitest unit tests)
+- Test watch: `npm run test:watch`
 
-No unit or browser test runner is configured, so tests are not a gate yet. Add
-the real commands here when one is set up.
+Unit tests cover pure logic and live next to the source file, such as
+`lib/parse-certificate.test.ts`. No browser test runner is configured.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
