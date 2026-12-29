@@ -1,3 +1,56 @@
+# AGENTS.md
+
+Instructions for AI coding agents working in this project.
+
+AI tools must not add AI attribution to commits or pull requests, including AI
+`Co-Authored-By` trailers or generated-by signatures. Preserve genuine human
+attribution.
+
+## What this is
+
+Certificreate, a Next.js web application.
+
+> TODO: describe what the project does and the problem it solves.
+
+## Proportional engineering
+
+Build for established requirements, not hypothetical scale, threats, or future
+flexibility. Reuse existing code, the standard library, native platform features,
+and installed dependencies before adding machinery.
+
+- Unknown scale or extensibility defaults to the smaller reversible design. Do
+  not infer enterprise, multi-tenant, hostile-user, or compliance requirements.
+- Derive trust and data-integrity boundaries from actual reachability: untrusted
+  input, auth/session/ownership, shared persisted data, destructive operations,
+  payments, secrets, and sensitive data.
+- Ask only when an unknown materially changes behavior, architecture, persisted
+  data, interoperability, a real security boundary, or cost. Otherwise choose the
+  simplest repository-native implementation.
+- Add an abstraction, dependency, service, configuration surface, compatibility
+  layer, or security mechanism only for a current requirement.
+- Simplicity never removes real trust-boundary validation, data-loss prevention,
+  accessibility, explicit security requirements, configured tests, or project rules.
+
+## Stack and conventions
+
+- Next.js 16 (App Router, Turbopack), React 19, TypeScript in strict mode
+- Tailwind CSS v4, configured in `app/globals.css`; there is no `tailwind.config.js`
+- npm, with `package-lock.json` committed
+- Routes live in the root `app/` directory; there is no `src/` folder
+- `@/*` imports resolve from the project root
+- Cache Components and Partial Prefetching are enabled in `next.config.ts`
+- Server components by default; add `'use client'` only when needed
+
+## Commands
+
+- Dev server: `npm run dev` (http://localhost:3000)
+- Build: `npm run build` (also type-checks)
+- Production server: `npm run start` (requires a build first)
+- Lint: `npm run lint`
+
+No unit or browser test runner is configured, so tests are not a gate yet. Add
+the real commands here when one is set up.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

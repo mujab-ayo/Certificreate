@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificreate - generator mockup</title>
+<!-- Throwaway mockup. Google Fonts is a mockup shortcut; the app self-hosts its fonts. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Montserrat:wght@400;700&family=Open+Sans:wght@300;400;700&family=Quattrocento&display=swap">
+<link rel="stylesheet" href="theme.css">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 400 var(--text-base)/1.5 var(--font-sans); }
+  button, input { font: inherit; color: inherit; }
+
+  header { display: flex; align-items: center; justify-content: space-between; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border); }
+  h1 { font-size: var(--text-lg); font-weight: 600; letter-spacing: -0.01em; }
+  header nav { display: flex; gap: var(--space-2); }
+
+  .button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: var(--control-height); padding: 0 var(--space-3); border: 1px solid var(--border-strong); border-radius: var(--radius); background: transparent; font-weight: 500; cursor: pointer; }
+  .button:hover { background: var(--surface-raised); }
+  .button.primary { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+  .button.primary:hover { background: var(--accent-hover); }
+  .button.quiet { border-color: transparent; color: var(--muted); }
+  .button.quiet:hover { color: var(--text); }
+  :focus-visible, .is-focused { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  main { flex: 1; display: grid; grid-template-columns: var(--form-width) minmax(0, 1fr); }
+  form { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-4); border-right: 1px solid var(--border); background: var(--surface); }
+  .field { display: grid; gap: var(--space-1); }
+  .field label, legend { font-size: var(--text-sm); font-weight: 500; }
+  .field input { width: 100%; height: var(--control-height); padding: 0 var(--space-2); border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--bg); }
+  .field input.is-focused { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); outline: none; }
+  .hint { font-size: var(--text-sm); color: var(--muted); }
+
+  fieldset { min-width: 0; padding: 0; border: 0; }
+  legend { padding: 0; }
+  .templates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-1); }
+  .template { display: grid; gap: var(--space-1); font-size: var(--text-sm); cursor: pointer; }
+  .template input { position: absolute; opacity: 0; }
+  .thumb { display: block; aspect-ratio: 11 / 8.5; border: 1px solid var(--border-strong); border-radius: var(--radius); overflow: hidden; }
+  .thumb svg { display: block; width: 100%; height: 100%; }
+  .template input:checked + .thumb { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .template.later { color: var(--faint); cursor: not-allowed; }
+  .template.later .thumb { border-style: dashed; }
+
+  .preview { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-4) var(--space-5) var(--space-5); }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+  .toolbar h2 { font-size: var(--text-base); font-weight: 500; }
+  .actions { display: flex; gap: var(--space-2); }
+  .stage { flex: 1; display: grid; place-items: center; }
+  .certificate { display: block; width: min(100%, 60rem, (100vh - 14rem) * 11 / 8.5); height: auto; box-shadow: var(--shadow-certificate); }
+
+  .spinner, .when-rendering { display: none; }
+  .is-rendering .when-ready { display: none; }
+  .is-rendering .when-rendering { display: inline; }
+  .is-rendering .spinner { display: block; width: 1rem; height: 1rem; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; }
+  .actions .button:disabled { opacity: 0.6; cursor: wait; }
+  @keyframes spin { to { transform: rotate(1turn); } }
+  @media (prefers-reduced-motion: reduce) { .is-rendering .spinner { animation-duration: 3s; } }
+
+  .mock-toggle { position: fixed; left: var(--space-4); bottom: var(--space-3); padding: var(--space-1) var(--space-2); border: 1px dashed var(--border-strong); border-radius: var(--radius); background: var(--surface); color: var(--muted); font-size: var(--text-sm); cursor: pointer; }
+
+  @media (max-width: 60rem) {
+    main { grid-template-columns: minmax(0, 1fr); }
+    form { border-right: 0; border-bottom: 1px solid var(--border); }
+    .preview { padding: var(--space-4) var(--space-3) var(--space-5); }
+    .certificate { width: 100%; }
+    .mock-toggle { position: static; margin: var(--space-3); }
+  }
+
+  /* certificate */
+  .c-paper { fill: var(--cert-paper); }
+  .c-frame { fill: none; stroke: var(--cert-frame); stroke-width: 2.5; }
+  .c-border { fill: none; stroke: var(--cert-primary); stroke-width: 4.5; }
+  .c-hairline { fill: none; stroke: var(--cert-primary); stroke-width: 1; }
+  .c-rule { stroke: var(--cert-rule); stroke-width: 1.75; }
+  .c-dot { fill: var(--cert-rule); }
+  .c-ring { fill: none; stroke: var(--cert-secondary); stroke-width: 4.5; }
+  .c-mark-dark { fill: var(--cert-primary); }
+  .c-mark-light { fill: var(--cert-secondary); }
+  text { text-anchor: middle; fill: var(--cert-ink); }
+  .c-headline { font: 400 var(--cert-size-headline) var(--cert-font-display); font-variant-ligatures: none; }
+  .c-subhead { font: 400 var(--cert-size-subhead) var(--cert-font-display); }
+  .c-intro { font: 400 var(--cert-size-intro) var(--cert-font-body); letter-spacing: var(--cert-tracking-intro); }
+  .c-name { font: 700 var(--cert-size-name) var(--cert-font-label); letter-spacing: var(--cert-tracking-name); }
+  .c-body { font: 300 var(--cert-size-body) var(--cert-font-body); }
+  .c-course { font: 700 var(--cert-size-body) var(--cert-font-body); }
+  .c-signature { font: 400 var(--cert-size-signature) var(--cert-font-label); letter-spacing: var(--cert-tracking-signature); }
+  .c-caption { font: 300 var(--cert-size-caption) var(--cert-font-body); letter-spacing: var(--cert-tracking-caption); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Certificreate</h1>
+  <nav aria-label="Panels">
+    <button class="button quiet" type="button">Brand settings</button>
+    <button class="button quiet" type="button">History</button>
+  </nav>
+</header>
+
+<main>
+  <form>
+    <div class="field">
+      <label for="name">Recipient name</label>
+      <input id="name" class="is-focused" value="Amara Okafor" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="course">Course or achievement</label>
+      <input id="course" value="Coding With AI: Planning To Production" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="date">Date</label>
+      <input id="date" value="07/13/2026" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="instructor">Instructor</label>
+      <input id="instructor" value="Brad Traversy" autocomplete="off" aria-describedby="instructor-hint">
+      <p class="hint" id="instructor-hint">Filled in from your brand settings.</p>
+    </div>
+    <fieldset>
+      <legend>Template</legend>
+      <div class="templates">
+        <label class="template">
+          <input type="radio" name="template" checked>
+          <span class="thumb"><svg viewBox="0 0 1056 816" aria-hidden="true"><use href="#black-border"/></svg></span>
+          Black Border
+        </label>
+        <label class="template later"><input type="radio" name="template" disabled><span class="thumb"></span>Coming later</label>
+        <label class="template later"><input type="radio" name="template" disabled><span class="thumb"></span>Coming later</label>
+      </div>
+    </fieldset>
+  </form>
+
+  <section class="preview" id="preview" aria-label="Certificate preview">
+    <div class="toolbar">
+      <div>
+        <h2>Black Border</h2>
+        <p class="hint">US Letter, landscape</p>
+      </div>
+      <div class="actions">
+        <button class="button" type="button">Download PDF</button>
+        <button class="button primary" type="button">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="when-ready">Download PNG</span><span class="when-rendering">Rendering PNG</span>
+        </button>
+      </div>
+    </div>
+    <div class="stage">
+      <svg class="certificate" viewBox="0 0 1056 816" role="img" aria-label="Certificate of Completion for Amara Okafor">
+        <g id="black-border">
+          <rect class="c-paper" width="1056" height="816"/>
+          <rect class="c-frame" x="13" y="47" width="1030" height="722"/>
+          <path class="c-border" d="M59 62H997A33.5 33.5 0 0 0 1030.5 95.5V720.5A33.5 33.5 0 0 0 997 754H59A33.5 33.5 0 0 0 25.5 720.5V95.5A33.5 33.5 0 0 0 59 62Z"/>
+          <path class="c-hairline" d="M70.7 75H985.3A47 47 0 0 0 1017.5 107.2V708.8A47 47 0 0 0 985.3 741H70.7A47 47 0 0 0 38.5 708.8V107.2A47 47 0 0 0 70.7 75Z"/>
+          <text class="c-headline" x="528" y="237">Certificate</text>
+          <text class="c-subhead" x="528" y="300">of Completion</text>
+          <text class="c-intro" x="530" y="367">THIS IS TO CERTIFY THAT</text>
+          <text class="c-name" x="530" y="462">AMARA OKAFOR</text>
+          <line class="c-rule" x1="193" y1="473" x2="864" y2="473"/>
+          <circle class="c-dot" cx="193" cy="473" r="2.75"/><circle class="c-dot" cx="864" cy="473" r="2.75"/>
+          <text class="c-body" x="528" y="515">Has completed the following Traversy Media course:</text>
+          <text class="c-course" x="528" y="565">Coding With AI: Planning To Production</text>
+          <text class="c-signature" x="272" y="658">BRAD TRAVERSY</text>
+          <line class="c-rule" x1="168" y1="668.5" x2="375" y2="668.5"/>
+          <circle class="c-dot" cx="168" cy="668.5" r="2.75"/><circle class="c-dot" cx="375" cy="668.5" r="2.75"/>
+          <text class="c-caption" x="271" y="696">Instructor</text>
+          <circle class="c-ring" cx="528" cy="650" r="56"/>
+          <g class="c-mark-dark"><circle cx="513.8" cy="631" r="5.5"/><circle cx="528" cy="631" r="5.5"/><circle cx="542.2" cy="631" r="5.5"/><circle cx="528" cy="674" r="5.5"/></g>
+          <g class="c-mark-light"><circle cx="528" cy="645.3" r="5.5"/><circle cx="528" cy="659.6" r="5.5"/></g>
+          <text class="c-signature" x="787" y="658">07/13/2026</text>
+          <line class="c-rule" x1="682" y1="668.5" x2="890" y2="668.5"/>
+          <circle class="c-dot" cx="682" cy="668.5" r="2.75"/><circle class="c-dot" cx="890" cy="668.5" r="2.75"/>
+          <text class="c-caption" x="786" y="696">Date</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+</main>
+
+<button class="mock-toggle" id="toggle" type="button" aria-pressed="false">Mockup: toggle rendering state</button>
+<script>
+  toggle.onclick = () => {
+    const on = preview.classList.toggle("is-rendering");
+    toggle.setAttribute("aria-pressed", on);
+    document.querySelectorAll(".actions .button").forEach((b) => (b.disabled = on));
+  };
+</script>
+</body>
+</html>
