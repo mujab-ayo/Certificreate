@@ -1,6 +1,6 @@
 import { BlackBorder } from "@/components/certificate/black-border";
 import type { CertificateData } from "@/types/certificate";
-import { DownloadPngButton } from "./download-png-button";
+import { DownloadButtons } from "./download-buttons";
 
 export function CertificatePreview({ data }: { data: CertificateData }) {
   return (
@@ -13,7 +13,7 @@ export function CertificatePreview({ data }: { data: CertificateData }) {
           <h2 className="font-medium">Black Border</h2>
           <p className="text-sm text-muted">US Letter, landscape</p>
         </div>
-        <DownloadPngButton data={data} />
+        <DownloadButtons data={data} />
       </div>
       <div className="grid flex-1 place-items-center">
         <div className="@container aspect-[11/8.5] w-full overflow-hidden shadow-certificate min-[60rem]:w-[min(100%,60rem,(100vh-14rem)*11/8.5)]">
