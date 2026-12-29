@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore, type ComponentProps } from "react";
 import { toIsoDate } from "@/lib/iso-date";
+import { MAX_FIELD_LENGTH } from "@/lib/parse-certificate";
 import type { CertificateData } from "@/types/certificate";
 import { CertificatePreview } from "./certificate-preview";
 
@@ -40,15 +41,21 @@ export function Generator() {
         <Field
           label="Recipient name"
           placeholder="Student name"
+          maxLength={MAX_FIELD_LENGTH}
           {...bind("name")}
         />
         <Field
           label="Course or achievement"
           placeholder="Course title"
+          maxLength={MAX_FIELD_LENGTH}
           {...bind("course")}
         />
         <Field label="Date" type="date" max="9999-12-31" {...bind("date")} />
-        <Field label="Instructor" {...bind("instructor")} />
+        <Field
+          label="Instructor"
+          maxLength={MAX_FIELD_LENGTH}
+          {...bind("instructor")}
+        />
       </form>
       <CertificatePreview data={data} />
     </main>

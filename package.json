@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "next": "16.5.3",
+    "puppeteer": "^26.3.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -22,5 +23,8 @@
     "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
+  },
+  "allowScripts": {
+    "puppeteer": true
   }
 }
